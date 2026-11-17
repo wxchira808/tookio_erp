@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EPRA Document Auto-Stamper</title>
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+  <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+  <meta name="bingbot" content="noindex, nofollow">
+  <link rel="icon" type="image/png" href="/assets/tookio_erp/images/favicon.png">
+  <script>window.frappe = window.frappe || {};</script>
+  <!-- csrf_token -->
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --border: #dfe4ef;
+      --border-strong: #c5cfe3;
+      --text: #0f172a;
+      --muted: #526077;
+      --navy: #181e65;
+      --cobalt: #1d4ed8;
+      --cobalt-hover: #1e40af;
+      --cobalt-soft: #eff4ff;
+      --green: #0f766e;
+      --green-bg: #ecfdf5;
+      --green-border: #a7f3d0;
+      --red: #b91c1c;
+      --red-bg: #fef2f2;
+      --red-border: #fecaca;
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+      --radius: 12px;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 2rem 1rem 4rem;
+    }
+
+    .wrap {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .title-group h1 {
+      margin: 0 0 0.35rem;
+      font-size: 1.65rem;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .title-group p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--muted);
+      max-width: 620px;
+    }
+
+    .pill-private {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      background: #e8edf8;
+      color: var(--navy);
+      font-size: 0.78rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .controls-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.25rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .date-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .date-field label {
+      font-size: 0.82rem;
+      font-weight: 650;
+      color: var(--text);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .date-inputs {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    input[type="date"] {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 0.5rem 0.75rem;
+      font-size: 0.95rem;
+      font-family: inherit;
+      color: var(--text);
+      background: #fff;
+    }
+
+    input[type="date"]:focus {
+      outline: 2px solid rgba(29, 78, 216, 0.25);
+      border-color: var(--cobalt);
+    }
+
+    .date-preview {
+      font-size: 0.85rem;
+      color: var(--navy);
+      background: var(--cobalt-soft);
+      border: 1px solid #d5e2ff;
+      padding: 0.42rem 0.7rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .templates-note {
+      font-size: 0.83rem;
+      color: var(--muted);
+      text-align: right;
+    }
+
+    .templates-note strong {
+      color: var(--text);
+    }
+
+    .dropzone {
+      border: 2px dashed var(--border-strong);
+      border-radius: var(--radius);
+      background: #f9fbff;
+      padding: 2.4rem 1.25rem;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.12s ease;
+      position: relative;
+    }
+
+    .dropzone:hover,
+    .dropzone.dragover {
+      border-color: var(--cobalt);
+      background: var(--cobalt-soft);
+    }
+
+    .dropzone.dragover {
+      transform: scale(0.997);
+    }
+
+    .dropzone-icon {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 0.75rem;
+      border-radius: 12px;
+      background: #e6eeff;
+      color: var(--cobalt);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dropzone h2 {
+      margin: 0 0 0.3rem;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .dropzone p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .dropzone .browse-link {
+      color: var(--cobalt);
+      font-weight: 650;
+      text-decoration: underline;
+    }
+
+    .actions-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-top: 1.25rem;
+    }
+
+    .btn-group {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    button, .btn {
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 650;
+      border-radius: 8px;
+      padding: 0.62rem 1.15rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    button:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--cobalt);
+      color: #fff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--cobalt-hover);
+    }
+
+    .btn-success {
+      background: var(--green);
+      color: #fff;
+    }
+
+    .btn-success:hover:not(:disabled) {
+      background: #0d625b;
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: #f8fafc;
+      border-color: #9fb0cd;
+    }
+
+    .btn-sm {
+      padding: 0.38rem 0.7rem;
+      font-size: 0.82rem;
+      border-radius: 6px;
+    }
+
+    .progress-wrap {
+      margin-top: 1rem;
+      display: none;
+    }
+
+    .progress-wrap.visible {
+      display: block;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+      font-weight: 600;
+    }
+
+    .progress-track {
+      height: 8px;
+      border-radius: 999px;
+      background: #e6ebf5;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--cobalt), #2563eb);
+      transition: width 0.2s ease;
+    }
+
+    .summary-banner {
+      display: none;
+      margin-top: 1rem;
+      padding: 0.85rem 1rem;
+      border-radius: 9px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .summary-banner.visible { display: flex; }
+    .summary-banner.ok { background: var(--green-bg); border: 1px solid var(--green-border); color: var(--green); }
+    .summary-banner.warn { background: var(--amber-bg); border: 1px solid var(--amber-border); color: var(--amber); }
+
+    .queue-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+    }
+
+    .queue-header h3 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .file-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .empty-queue {
+      text-align: center;
+      padding: 1.5rem 1rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+    }
+
+    .file-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      padding: 0.75rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: #fff;
+      flex-wrap: wrap;
+    }
+
+    .file-main {
+      min-width: 220px;
+      flex: 1 1 280px;
+    }
+
+    .file-name {
+      font-weight: 650;
+      font-size: 0.92rem;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .file-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.15rem;
+    }
+
+    .file-sub.error-text {
+      color: var(--red);
+    }
+
+    .file-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.24rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .badge-queued { background: #f1f5f9; color: #475569; border-color: #e2e8f0; }
+    .badge-working { background: var(--cobalt-soft); color: var(--cobalt); border-color: #c7d9ff; }
+    .badge-ok { background: var(--green-bg); color: var(--green); border-color: var(--green-border); }
+    .badge-error { background: var(--red-bg); color: var(--red); border-color: var(--red-border); }
+
+    .notice-toast {
+      display: none;
+      margin-top: 0.75rem;
+      padding: 0.65rem 0.9rem;
+      border-radius: 8px;
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      color: var(--amber);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .notice-toast.visible { display: block; }
+
+    @media (max-width: 640px) {
+      body { padding: 1rem 0.75rem 3rem; }
+      .card { padding: 1rem; }
+      .templates-note { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="title-group">
+        <h1>EPRA Document Auto-Stamper</h1>
+        <p>Drop one or many EPRA Commencement Notices or Completion Certificates. Automatically detects each form, signs &amp; stamps Page 1 (and Page 2 for Completions), writes the handwritten blue-ink date, and optimizes PDF size.</p>
+      </div>
+      <span class="pill-private">Private Tool &middot; No Search Indexing</span>
+    </div>
+
+    <div class="card">
+      <div class="controls-row">
+        <div class="date-field">
+          <label for="stamp-date">Stamping Date</label>
+          <div class="date-inputs">
+            <input type="date" id="stamp-date" value="{{ today_iso }}">
+            <span class="date-preview" id="date-preview">{{ today_display }}</span>
+            <button type="button" class="btn-outline btn-sm" id="btn-today">Today</button>
+          </div>
+        </div>
+        <div class="templates-note">
+          <div><strong>Supported Forms:</strong> Commencement of Work Notice &middot; Completion Certificate</div>
+          <div>Handwritten Font: <strong>Caveat</strong> &middot; Output: <code>*_signed.pdf</code></div>
+        </div>
+      </div>
+
+      <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Upload EPRA PDF files">
+        <input type="file" id="file-input" accept=".pdf,application/pdf" multiple hidden>
+        <div class="dropzone-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/>
+            <line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+        </div>
+        <h2>Drop PDFs here (single or bulk)</h2>
+        <p>or <span class="browse-link">browse files</span> from your computer &mdash; mixed Commencement &amp; Completion batches work automatically</p>
+      </div>
+
+      <div class="notice-toast" id="notice-toast"></div>
+
+      <div class="actions-bar">
+        <div class="btn-group">
+          <button type="button" class="btn-primary" id="btn-stamp" disabled>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 6L9 17l-5-5"/>
+            </svg>
+            <span id="btn-stamp-label">Sign &amp; Stamp</span>
+          </button>
+          <button type="button" class="btn-success" id="btn-download-all" style="display: none;">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span id="btn-download-all-label">Download All (.zip)</span>
+          </button>
+        </div>
+        <div class="btn-group">
+          <button type="button" class="btn-outline" id="btn-add-more">Add PDFs</button>
+          <button type="button" class="btn-outline" id="btn-clear" disabled>Clear All</button>
+        </div>
+      </div>
+
+      <div class="progress-wrap" id="progress-wrap">
+        <div class="progress-meta">
+          <span id="progress-text">Processing...</span>
+          <span id="progress-pct">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="summary-banner" id="summary-banner">
+        <span id="summary-text"></span>
+        <span id="summary-extra"></span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="queue-header">
+        <h3>Documents (<span id="queue-count">0</span>)</h3>
+      </div>
+      <div class="file-list" id="file-list">
+        <div class="empty-queue">No PDFs added yet. Drop one or more EPRA PDFs above to begin.</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const INITIAL_CSRF = "{{ csrf_token or '' }}";
+      const API_URL = "/api/method/tookio_erp.epra_stamper.api.stamp_pdf";
+      const CONCURRENCY = 2;
+
+      const dateInput = document.getElementById("stamp-date");
+      const datePreview = document.getElementById("date-preview");
+      const btnToday = document.getElementById("btn-today");
+      const dropzone = document.getElementById("dropzone");
+      const fileInput = document.getElementById("file-input");
+      const btnStamp = document.getElementById("btn-stamp");
+      const btnStampLabel = document.getElementById("btn-stamp-label");
+      const btnDownloadAll = document.getElementById("btn-download-all");
+      const btnDownloadAllLabel = document.getElementById("btn-download-all-label");
+      const btnAddMore = document.getElementById("btn-add-more");
+      const btnClear = document.getElementById("btn-clear");
+      const fileListEl = document.getElementById("file-list");
+      const queueCountEl = document.getElementById("queue-count");
+      const progressWrap = document.getElementById("progress-wrap");
+      const progressText = document.getElementById("progress-text");
+      const progressPct = document.getElementById("progress-pct");
+      const progressFill = document.getElementById("progress-fill");
+      const summaryBanner = document.getElementById("summary-banner");
+      const summaryText = document.getElementById("summary-text");
+      const summaryExtra = document.getElementById("summary-extra");
+      const noticeToast = document.getElementById("notice-toast");
+
+      let items = [];
+      let nextId = 1;
+      let isProcessing = false;
+
+      function getCsrfToken() {
+        const injected = window.frappe && window.frappe.csrf_token;
+        if (injected && injected !== "None") return injected;
+        if (INITIAL_CSRF && INITIAL_CSRF !== "None") return INITIAL_CSRF;
+        return "";
+      }
+
+      function formatIsoToDmy(iso) {
+        if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) {
+          const now = new Date();
+          const dd = String(now.getDate()).padStart(2, "0");
+          const mm = String(now.getMonth() + 1).padStart(2, "0");
+          const yyyy = now.getFullYear();
+          return `${dd}/${mm}/${yyyy}`;
+        }
+        const [y, m, d] = iso.split("-");
+        return `${d}/${m}/${y}`;
+      }
+
+      function setToday() {
+        const now = new Date();
+        const yyyy = now.getFullYear();
+        const mm = String(now.getMonth() + 1).padStart(2, "0");
+        const dd = String(now.getDate()).padStart(2, "0");
+        dateInput.value = `${yyyy}-${mm}-${dd}`;
+        updateDatePreview();
+      }
+
+      function updateDatePreview() {
+        datePreview.textContent = formatIsoToDmy(dateInput.value);
+      }
+
+      if (!dateInput.value) {
+        setToday();
+      } else {
+        updateDatePreview();
+      }
+
+      dateInput.addEventListener("change", updateDatePreview);
+      btnToday.addEventListener("click", setToday);
+
+      function formatBytes(bytes) {
+        if (bytes < 1024) return bytes + " B";
+        if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
+        return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+      }
+
+      function showNotice(msg) {
+        if (!msg) {
+          noticeToast.classList.remove("visible");
+          noticeToast.textContent = "";
+          return;
+        }
+        noticeToast.textContent = msg;
+        noticeToast.classList.add("visible");
+      }
+
+      function addFiles(fileList) {
+        showNotice("");
+        const skippedNonPdf = [];
+        let addedCount = 0;
+
+        for (const file of fileList) {
+          if (!file.name.toLowerCase().endsWith(".pdf") && file.type !== "application/pdf") {
+            skippedNonPdf.push(file.name);
+            continue;
+          }
+          const duplicate = items.some(
+            (it) => it.file.name === file.name && it.file.size === file.size && it.status === "queued"
+          );
+          if (duplicate) continue;
+
+          items.push({
+            id: nextId++,
+            file,
+            status: "queued",
+            result: null,
+            error: null,
+            blobUrl: null,
+            stampedBytes: null,
+          });
+          addedCount++;
+        }
+
+        if (skippedNonPdf.length > 0) {
+          showNotice(`Ignored ${skippedNonPdf.length} non-PDF file(s): ${skippedNonPdf.slice(0, 3).join(", ")}${skippedNonPdf.length > 3 ? "..." : ""}`);
+        }
+        if (addedCount > 0) {
+          summaryBanner.classList.remove("visible", "ok", "warn");
+        }
+        render();
+      }
+
+      async function collectDroppedFiles(dataTransfer) {
+        const collected = [];
+        const entries = [];
+        if (dataTransfer.items) {
+          for (const item of dataTransfer.items) {
+            if (item.kind === "file") {
+              if (typeof item.webkitGetAsEntry === "function") {
+                const entry = item.webkitGetAsEntry();
+                if (entry) {
+                  entries.push(entry);
+                  continue;
+                }
+              }
+              const f = item.getAsFile();
+              if (f) collected.push(f);
+            }
+          }
+        }
+
+        async function readEntry(entry) {
+          if (entry.isFile) {
+            await new Promise((resolve) => {
+              entry.file((f) => {
+                collected.push(f);
+                resolve();
+              }, () => resolve());
+            });
+          } else if (entry.isDirectory) {
+            const reader = entry.createReader();
+            const readBatch = () =>
+              new Promise((resolve) => reader.readEntries(resolve, () => resolve([])));
+            let batch = await readBatch();
+            while (batch.length > 0) {
+              for (const child of batch) {
+                await readEntry(child);
+              }
+              batch = await readBatch();
+            }
+          }
+        }
+
+        for (const entry of entries) {
+          await readEntry(entry);
+        }
+
+        if (collected.length === 0 && dataTransfer.files) {
+          for (const f of dataTransfer.files) collected.push(f);
+        }
+        return collected;
+      }
+
+      dropzone.addEventListener("click", () => {
+        if (!isProcessing) fileInput.click();
+      });
+      btnAddMore.addEventListener("click", () => {
+        if (!isProcessing) fileInput.click();
+      });
+      dropzone.addEventListener("keydown", (e) => {
+        if ((e.key === "Enter" || e.key === " ") && !isProcessing) {
+          e.preventDefault();
+          fileInput.click();
+        }
+      });
+
+      fileInput.addEventListener("change", () => {
+        if (fileInput.files.length > 0) {
+          addFiles(fileInput.files);
+          fileInput.value = "";
+        }
+      });
+
+      dropzone.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        if (!isProcessing) dropzone.classList.add("dragover");
+      });
+      dropzone.addEventListener("dragleave", () => {
+        dropzone.classList.remove("dragover");
+      });
+      dropzone.addEventListener("drop", async (e) => {
+        e.preventDefault();
+        dropzone.classList.remove("dragover");
+        if (isProcessing) return;
+        const files = await collectDroppedFiles(e.dataTransfer);
+        addFiles(files);
+      });
+
+      function revokeItemUrls(item) {
+        if (item.blobUrl) {
+          URL.revokeObjectURL(item.blobUrl);
+          item.blobUrl = null;
+        }
+      }
+
+      btnClear.addEventListener("click", () => {
+        if (isProcessing) return;
+        items.forEach(revokeItemUrls);
+        items = [];
+        progressWrap.classList.remove("visible");
+        summaryBanner.classList.remove("visible", "ok", "warn");
+        showNotice("");
+        render();
+      });
+
+      function base64ToUint8Array(b64) {
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) {
+          bytes[i] = bin.charCodeAt(i);
+        }
+        return bytes;
+      }
+
+      async function stampOne(item, dateStr) {
+        item.status = "working";
+        item.error = null;
+        render();
+
+        const formData = new FormData();
+        formData.append("file", item.file, item.file.name);
+        formData.append("date_str", dateStr);
+
+        const headers = {};
+        const csrf = getCsrfToken();
+        if (csrf) headers["X-Frappe-CSRF-Token"] = csrf;
+
+        try {
+          const resp = await fetch(API_URL, {
+            method: "POST",
+            headers,
+            body: formData,
+            credentials: "same-origin",
+          });
+
+          const raw = await resp.json();
+          const data = raw && raw.message ? raw.message : raw;
+
+          if (!resp.ok || !data || data.status !== "ok") {
+            const errMsg = (data && data.error) || raw.exception || `Server error (${resp.status})`;
+            item.status = "error";
+            item.error = errMsg;
+          } else {
+            const pdfBytes = base64ToUint8Array(data.pdf_base64);
+            const blob = new Blob([pdfBytes], { type: "application/pdf" });
+            revokeItemUrls(item);
+            item.stampedBytes = pdfBytes;
+            item.blobUrl = URL.createObjectURL(blob);
+            item.result = {
+              template: data.template,
+              template_label: data.template_label || data.template,
+              pages_stamped: data.pages_stamped || 1,
+              output_filename: data.output_filename,
+              original_size: data.original_size,
+              stamped_size: data.stamped_size,
+              date_used: data.date_used,
+            };
+            item.status = "ok";
+          }
+        } catch (err) {
+          item.status = "error";
+          item.error = err && err.message ? err.message : "Network error";
+        }
+      }
+
+      btnStamp.addEventListener("click", async () => {
+        const pending = items.filter((it) => it.status === "queued" || it.status === "error");
+        if (pending.length === 0 || isProcessing) return;
+
+        isProcessing = true;
+        showNotice("");
+        summaryBanner.classList.remove("visible", "ok", "warn");
+        progressWrap.classList.add("visible");
+
+        const dateStr = formatIsoToDmy(dateInput.value);
+        const total = pending.length;
+        let completed = 0;
+        let cursor = 0;
+
+        function updateProgress() {
+          const pct = Math.round((completed / total) * 100);
+          progressText.textContent = `Signing & stamping ${completed} of ${total} PDF(s)...`;
+          progressPct.textContent = pct + "%";
+          progressFill.style.width = pct + "%";
+        }
+
+        updateProgress();
+        render();
+
+        async function worker() {
+          while (cursor < pending.length) {
+            const idx = cursor++;
+            await stampOne(pending[idx], dateStr);
+            completed++;
+            updateProgress();
+            render();
+          }
+        }
+
+        const workers = [];
+        const poolSize = Math.min(CONCURRENCY, pending.length);
+        for (let i = 0; i < poolSize; i++) workers.push(worker());
+        await Promise.all(workers);
+
+        isProcessing = false;
+        const okCount = items.filter((it) => it.status === "ok").length;
+        const errCount = items.filter((it) => it.status === "error").length;
+
+        progressText.textContent = `Finished (${total} processed)`;
+        summaryBanner.classList.add("visible", errCount === 0 ? "ok" : "warn");
+        summaryText.textContent = `Done! ${okCount} stamped, ${errCount} skipped.`;
+        summaryExtra.textContent = `Date stamped: ${dateStr}`;
+
+        render();
+      });
+
+      // Pure-JS CRC32 + STORE ZIP builder (PDFs are already deflated by PyMuPDF)
+      const CRC_TABLE = (() => {
+        const table = new Uint32Array(256);
+        for (let n = 0; n < 256; n++) {
+          let c = n;
+          for (let k = 0; k < 8; k++) {
+            c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+          }
+          table[n] = c >>> 0;
+        }
+        return table;
+      })();
+
+      function crc32(bytes) {
+        let c = 0xffffffff;
+        for (let i = 0; i < bytes.length; i++) {
+          c = CRC_TABLE[(c ^ bytes[i]) & 0xff] ^ (c >>> 8);
+        }
+        return (c ^ 0xffffffff) >>> 0;
+      }
+
+      function buildZipBlob(entries) {
+        const encoder = new TextEncoder();
+        const now = new Date();
+        const dosTime = ((now.getHours() & 0x1f) << 11) | ((now.getMinutes() & 0x3f) << 5) | ((now.getSeconds() >> 1) & 0x1f);
+        const dosDate = (((Math.max(1980, now.getFullYear()) - 1980) & 0x7f) << 9) | (((now.getMonth() + 1) & 0x0f) << 5) | (now.getDate() & 0x1f);
+
+        const localParts = [];
+        const centralParts = [];
+        let offset = 0;
+
+        for (const entry of entries) {
+          const nameBytes = encoder.encode(entry.name);
+          const data = entry.data;
+          const crc = crc32(data);
+
+          const local = new Uint8Array(30 + nameBytes.length);
+          const lv = new DataView(local.buffer);
+          lv.setUint32(0, 0x04034b50, true);
+          lv.setUint16(4, 20, true);
+          lv.setUint16(6, 0x0800, true);
+          lv.setUint16(8, 0, true);
+          lv.setUint16(10, dosTime, true);
+          lv.setUint16(12, dosDate, true);
+          lv.setUint32(14, crc, true);
+          lv.setUint32(18, data.length, true);
+          lv.setUint32(22, data.length, true);
+          lv.setUint16(26, nameBytes.length, true);
+          lv.setUint16(28, 0, true);
+          local.set(nameBytes, 30);
+
+          localParts.push(local, data);
+
+          const central = new Uint8Array(46 + nameBytes.length);
+          const cv = new DataView(central.buffer);
+          cv.setUint32(0, 0x02014b50, true);
+          cv.setUint16(4, 20, true);
+          cv.setUint16(6, 20, true);
+          cv.setUint16(8, 0x0800, true);
+          cv.setUint16(10, 0, true);
+          cv.setUint16(12, dosTime, true);
+          cv.setUint16(14, dosDate, true);
+          cv.setUint32(16, crc, true);
+          cv.setUint32(20, data.length, true);
+          cv.setUint32(24, data.length, true);
+          cv.setUint16(28, nameBytes.length, true);
+          cv.setUint16(30, 0, true);
+          cv.setUint16(32, 0, true);
+          cv.setUint16(34, 0, true);
+          cv.setUint16(36, 0, true);
+          cv.setUint32(38, 0, true);
+          cv.setUint32(42, offset, true);
+          central.set(nameBytes, 46);
+
+          centralParts.push(central);
+          offset += local.length + data.length;
+        }
+
+        let centralSize = 0;
+        for (const c of centralParts) centralSize += c.length;
+
+        const eocd = new Uint8Array(22);
+        const ev = new DataView(eocd.buffer);
+        ev.setUint32(0, 0x06054b50, true);
+        ev.setUint16(4, 0, true);
+        ev.setUint16(6, 0, true);
+        ev.setUint16(8, entries.length, true);
+        ev.setUint16(10, entries.length, true);
+        ev.setUint32(12, centralSize, true);
+        ev.setUint32(16, offset, true);
+        ev.setUint16(20, 0, true);
+
+        return new Blob([...localParts, ...centralParts, eocd], { type: "application/zip" });
+      }
+
+      function deduplicateZipNames(okItems) {
+        const seen = new Map();
+        return okItems.map((it) => {
+          const origName = it.result.output_filename;
+          if (!seen.has(origName)) {
+            seen.set(origName, 1);
+            return { name: origName, data: it.stampedBytes };
+          }
+          const n = seen.get(origName) + 1;
+          seen.set(origName, n);
+          const dot = origName.lastIndexOf(".");
+          const renamed = dot > 0 ? `${origName.slice(0, dot)} (${n})${origName.slice(dot)}` : `${origName} (${n})`;
+          return { name: renamed, data: it.stampedBytes };
+        });
+      }
+
+      btnDownloadAll.addEventListener("click", () => {
+        const okItems = items.filter((it) => it.status === "ok" && it.stampedBytes);
+        if (okItems.length === 0) return;
+
+        if (okItems.length === 1) {
+          const a = document.createElement("a");
+          a.href = okItems[0].blobUrl;
+          a.download = okItems[0].result.output_filename;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          return;
+        }
+
+        const zipEntries = deduplicateZipNames(okItems);
+        const zipBlob = buildZipBlob(zipEntries);
+        const zipUrl = URL.createObjectURL(zipBlob);
+        const dateTag = formatIsoToDmy(dateInput.value).replace(/\//g, "-");
+        const a = document.createElement("a");
+        a.href = zipUrl;
+        a.download = `epra_stamped_${dateTag}.zip`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(zipUrl), 5000);
+      });
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function render() {
+        queueCountEl.textContent = String(items.length);
+
+        const actionable = items.filter((it) => it.status === "queued" || it.status === "error").length;
+        const okItems = items.filter((it) => it.status === "ok");
+
+        btnStamp.disabled = isProcessing || actionable === 0;
+        btnClear.disabled = isProcessing || items.length === 0;
+        btnAddMore.disabled = isProcessing;
+
+        if (isProcessing) {
+          btnStampLabel.textContent = "Signing & Stamping...";
+        } else if (actionable > 0) {
+          btnStampLabel.textContent = `Sign & Stamp (${actionable} ${actionable === 1 ? "PDF" : "PDFs"})`;
+        } else {
+          btnStampLabel.textContent = "Sign & Stamp";
+        }
+
+        if (okItems.length > 0) {
+          btnDownloadAll.style.display = "inline-flex";
+          btnDownloadAllLabel.textContent =
+            okItems.length === 1
+              ? "Download Signed PDF"
+              : `Download All (${okItems.length} PDFs .zip)`;
+        } else {
+          btnDownloadAll.style.display = "none";
+        }
+
+        if (items.length === 0) {
+          fileListEl.innerHTML =
+            '<div class="empty-queue">No PDFs added yet. Drop one or more EPRA PDFs above to begin.</div>';
+          return;
+        }
+
+        fileListEl.innerHTML = items
+          .map((item) => {
+            let badge = "";
+            let sub = formatBytes(item.file.size);
+            let subClass = "file-sub";
+            let actionBtns = "";
+
+            if (item.status === "queued") {
+              badge = '<span class="badge badge-queued">Ready</span>';
+              if (!isProcessing) {
+                actionBtns += `<button type="button" class="btn-outline btn-sm" data-remove="${item.id}">Remove</button>`;
+              }
+            } else if (item.status === "working") {
+              badge = '<span class="badge badge-working">Stamping...</span>';
+            } else if (item.status === "ok" && item.result) {
+              const r = item.result;
+              const pageTxt = r.pages_stamped > 1 ? ` · ${r.pages_stamped} pages` : "";
+              badge = `<span class="badge badge-ok">${escapeHtml(r.template_label)}${pageTxt}</span>`;
+              sub = `${formatBytes(r.original_size)} &rarr; ${formatBytes(r.stamped_size)} &middot; ${escapeHtml(r.output_filename)}`;
+              actionBtns += `<a class="btn btn-outline btn-sm" href="${item.blobUrl}" target="_blank" rel="noopener" style="text-decoration:none;">Preview</a>`;
+              actionBtns += `<a class="btn btn-success btn-sm" href="${item.blobUrl}" download="${escapeHtml(r.output_filename)}" style="text-decoration:none;">Download</a>`;
+            } else if (item.status === "error") {
+              badge = '<span class="badge badge-error">Skipped</span>';
+              sub = escapeHtml(item.error || "Failed to stamp");
+              subClass = "file-sub error-text";
+              if (!isProcessing) {
+                actionBtns += `<button type="button" class="btn-outline btn-sm" data-remove="${item.id}">Remove</button>`;
+              }
+            }
+
+            return `
+              <div class="file-row">
+                <div class="file-main">
+                  <div class="file-name">${escapeHtml(item.file.name)}</div>
+                  <div class="${subClass}">${sub}</div>
+                </div>
+                <div class="file-actions">
+                  ${badge}
+                  ${actionBtns}
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+
+        fileListEl.querySelectorAll("[data-remove]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = Number(btn.getAttribute("data-remove"));
+            const target = items.find((it) => it.id === id);
+            if (target) revokeItemUrls(target);
+            items = items.filter((it) => it.id !== id);
+            render();
+          });
+        });
+      }
+
+      render();
+    })();
+  </script>
+</body>
+</html>

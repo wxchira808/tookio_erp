@@ -190,7 +190,7 @@ website_generators = ["Web Page"]
 # Request Events
 # ----------------
 # before_request = ["tookio_erp.utils.before_request"]
-# after_request = ["tookio_erp.utils.after_request"]
+after_request = ["tookio_erp.epra_stamper.hooks.add_noindex_header"]
 
 # Job Events
 # ----------

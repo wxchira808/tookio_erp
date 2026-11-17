@@ -18,43 +18,56 @@ Disallow: /login
 Disallow: /update-password
 Disallow: /forgot-password
 Disallow: /message
+Disallow: /epra_stamper
 
 # Explicitly welcome AI Search Engines & Grounded LLMs
 User-agent: Googlebot
 Allow: /
+Disallow: /epra_stamper
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /epra_stamper
 
 User-agent: Bingbot
 Allow: /
+Disallow: /epra_stamper
 
 User-agent: GPTBot
 Allow: /
+Disallow: /epra_stamper
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /epra_stamper
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /epra_stamper
 
 User-agent: Claude-Web
 Allow: /
+Disallow: /epra_stamper
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /epra_stamper
 
 User-agent: Applebot
 Allow: /
+Disallow: /epra_stamper
 
 User-agent: Applebot-Extended
 Allow: /
+Disallow: /epra_stamper
 
 User-agent: cohere-ai
 Allow: /
+Disallow: /epra_stamper
 
 User-agent: meta-externalagent
 Allow: /
+Disallow: /epra_stamper
 
 # Sitemaps & Knowledge Maps
 Sitemap: https://tookio.co.ke/sitemap.xml
