@@ -281,7 +281,7 @@ def _set_homepage_industry_copy():
         vals = json.loads(home.page_blocks[5].web_template_values or "{}")
         vals["title"] = "KSh Pricing Preview"
         vals["subtitle"] = "Implementation tiers built for Kenyan SME and mid-market operators"
-        vals["tab_1_title"] = "Starter | KSh 80,000 - 150,000"
+        vals["tab_1_title"] = "Starter | KSh 80,000 - 200,000"
         vals["tab_2_title"] = "Growth | Starts from KSh 210,000"
         vals["tab_3_title"] = "Enterprise | Custom Quote"
         home.page_blocks[5].web_template_values = json.dumps(vals)
@@ -360,7 +360,7 @@ def _enhance_pricing_page_ksh():
             page.page_blocks[2],
             {
                 "title": "ERPNext Implementation Packages (KSh)",
-                "tab_1_title": "Starter | KSh 80,000 - 150,000",
+                "tab_1_title": "Starter | KSh 80,000 - 200,000",
                 "tab_1_content": "General ERPNext core rollout.\n\n• Modules: Accounting, Buying, Selling, and Stock\n\n• Multi-warehouse inventory tracking\n\n• Data migration from Excel\n\n• Team onboarding sessions\n\n• Post-go-live stabilization support\n\n• Cost varies based on customizations",
                 "tab_2_title": "Growth | Starts from KSh 210,000",
                 "tab_2_content": "Manufacturing & multi-module operations.\n\n• Complete Manufacturing & MRP (BOMs, Work Orders, Job Cards)\n\n• Procurement, Stock, Finance & HRMS\n\n• Approval workflows + automations\n\n• Payment integration (M-Pesa & banking)\n\n• Executive dashboarding & priority support\n\n• Cost varies based on customizations",
