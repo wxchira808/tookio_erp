@@ -281,9 +281,9 @@ def _set_homepage_industry_copy():
         vals = json.loads(home.page_blocks[5].web_template_values or "{}")
         vals["title"] = "KSh Pricing Preview"
         vals["subtitle"] = "Implementation tiers built for Kenyan SME and mid-market operators"
-        vals["tab_1_title"] = "Starter | KSh 80,000 - 180,000"
-        vals["tab_2_title"] = "Growth | KSh 220,000 - 520,000"
-        vals["tab_3_title"] = "Enterprise | From KSh 800,000"
+        vals["tab_1_title"] = "Starter | KSh 80,000 - 150,000"
+        vals["tab_2_title"] = "Growth | Starts from KSh 210,000"
+        vals["tab_3_title"] = "Enterprise | Custom Quote"
         home.page_blocks[5].web_template_values = json.dumps(vals)
 
     home.save(ignore_permissions=True)
@@ -360,12 +360,12 @@ def _enhance_pricing_page_ksh():
             page.page_blocks[2],
             {
                 "title": "ERPNext Implementation Packages (KSh)",
-                "tab_1_title": "Starter | KSh 80,000 - 180,000",
-                "tab_1_content": "Ideal for a focused first rollout.\n\n• 1-2 modules (Sales, Inventory, Accounting)\n\n• One critical custom workflow\n\n• Data migration from Excel\n\n• Team onboarding sessions\n\n• Post-go-live support\n\n• Timeline: 2-4 weeks",
-                "tab_2_title": "Growth | KSh 220,000 - 520,000",
-                "tab_2_content": "For serious operational transformation.\n\n• Multi-module rollout (Manufacturing, Procurement, Stock, Finance, HR)\n\n• Approval workflows + automation\n\n• Integration setup (payments, messaging, banking)\n\n• Executive dashboarding\n\n• Priority stabilization support\n\n• Timeline: 4-8 weeks",
-                "tab_3_title": "Enterprise | From KSh 800,000",
-                "tab_3_content": "For multi-entity or high-complexity operations.\n\n• Full architecture and governance design\n\n• Advanced automations and compliance controls\n\n• Dedicated implementation ownership\n\n• Phased deployment and optimization roadmap\n\n• Timeline: scoped by complexity",
+                "tab_1_title": "Starter | KSh 80,000 - 150,000",
+                "tab_1_content": "General ERPNext core rollout.\n\n• Modules: Accounting, Buying, Selling, and Stock\n\n• Multi-warehouse inventory tracking\n\n• Data migration from Excel\n\n• Team onboarding sessions\n\n• Post-go-live stabilization support\n\n• Cost varies based on customizations",
+                "tab_2_title": "Growth | Starts from KSh 210,000",
+                "tab_2_content": "Manufacturing & multi-module operations.\n\n• Complete Manufacturing & MRP (BOMs, Work Orders, Job Cards)\n\n• Procurement, Stock, Finance & HRMS\n\n• Approval workflows + automations\n\n• Payment integration (M-Pesa & banking)\n\n• Executive dashboarding & priority support\n\n• Cost varies based on customizations",
+                "tab_3_title": "Enterprise | Custom Quote",
+                "tab_3_content": "For multi-entity or high-complexity operations.\n\n• Full architecture and multi-plant design\n\n• Advanced automations and compliance controls\n\n• Dedicated implementation ownership\n\n• Phased deployment roadmap\n\n• Priority SLA engineering support",
             },
         )
 

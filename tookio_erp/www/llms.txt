@@ -46,6 +46,6 @@
 - **WhatsApp**: https://wa.me/254732662420
 
 ## Pricing (Implementation Packages, Zero Per-User Fees)
-- **Starter Package, KSh 80,000 to 180,000 (2–4 weeks)**: general ERPNext setup, 1–2 core modules (Sales, Inventory, Accounting), multi-warehouse stock management, data migration from Excel, custom workflow automation, team onboarding sessions, and post-go-live support.
-- **Growth Package (Manufacturing & Operations), KSh 220,000 to 520,000 (4–8 weeks)**: multi-module rollout including complete Manufacturing & MRP (multi-level BOMs, work orders, job cards), Procurement & Buying, Stock, Accounting & Finance, HRMS & Payroll, approval automations, executive dashboards, and bank / M-Pesa integrations.
-- **Enterprise & Multi-Plant, From KSh 800,000 (Custom Scope)**: multi-entity, multi-plant, advanced automations, custom Frappe apps, and dedicated SLA engineering.
+- **Starter Package, KSh 80,000 to 150,000**: general ERPNext core setup including Accounting, Buying, Selling, and Stock, multi-warehouse stock management, data migration from Excel, custom workflow automation, team onboarding sessions, and post-go-live support. Cost varies based on customizations.
+- **Growth Package (Manufacturing & Operations), starts from KSh 210,000**: multi-module rollout including complete Manufacturing & MRP (multi-level BOMs, work orders, job cards), Procurement & Buying, Stock, Accounting & Finance, HRMS & Payroll, approval automations, executive dashboards, and bank / M-Pesa integrations. Cost varies based on customizations.
+- **Enterprise & Multi-Plant, Custom Quote**: multi-entity, multi-plant, advanced automations, custom Frappe apps, and dedicated SLA engineering.
