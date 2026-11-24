@@ -25,12 +25,17 @@ def _validate_date_str(date_str: str | None) -> str:
 @frappe.whitelist(allow_guest=True)
 def stamp_pdf():
     """Accept a single uploaded PDF, stamp & sign it with PyMuPDF, and return base64 PDF + metadata."""
+    # Public demo accounts must not use the private signing tool. Keep other
+    # sites' access policy unchanged until their individual workflows are reviewed.
+    if frappe.local.site == "demo.tookio.co.ke":
+        frappe.only_for("System Manager")
+
     uploaded = frappe.request.files.get("file") if frappe.request else None
     if not uploaded:
         return {"status": "error", "error": "No PDF file uploaded."}
 
     filename = uploaded.filename or "document.pdf"
-    pdf_bytes = uploaded.read()
+    pdf_bytes = uploaded.read(MAX_SINGLE_PDF_BYTES + 1)
 
     if not pdf_bytes:
         return {"status": "error", "error": f"'{filename}' is empty."}
