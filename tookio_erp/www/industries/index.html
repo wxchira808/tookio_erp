@@ -1,7 +1,20 @@
 {% extends "tookio_erp/templates/tookio_base.html" %}
 
 {% block title %}Industry-Specific ERP Solutions Kenya | Tookio Solutions{% endblock %}
-{% block meta_description %}Specialized ERPNext implementations configured for manufacturing, plastics, food and beverage, metal fabrication, chemicals, and wholesale distribution in Kenya.{% endblock %}
+{% block meta_description %}Specialized ERPNext setups for manufacturing, plastics, food & beverage, metal fabrication, chemicals, and wholesale distribution in Kenya.{% endblock %}
+
+{% block extra_head %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tookio.co.ke/"},
+    {"@type": "ListItem", "position": 2, "name": "Industries", "item": "https://tookio.co.ke/industries"}
+  ]
+}
+</script>
+{% endblock %}
 
 {% block content %}
 <section class="tookio-page-header">

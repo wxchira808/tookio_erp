@@ -1,7 +1,20 @@
 {% extends "tookio_erp/templates/tookio_base.html" %}
 
-{% block title %}ERPNext Platform Hub Kenya | Architecture, Modules & Implementation | Tookio{% endblock %}
+{% block title %}ERPNext Platform Hub Kenya | All 12 Modules | Tookio{% endblock %}
 {% block meta_description %}Comprehensive guide to ERPNext enterprise architecture, manufacturing MRP, multi-warehouse stock, and KRA eTIMS V2 integration by Tookio Solutions Kenya.{% endblock %}
+
+{% block extra_head %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tookio.co.ke/"},
+    {"@type": "ListItem", "position": 2, "name": "ERPNext Platform Hub", "item": "https://tookio.co.ke/erpnext"}
+  ]
+}
+</script>
+{% endblock %}
 
 {% block content %}
 <!-- PLATFORM HERO -->

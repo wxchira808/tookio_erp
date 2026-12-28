@@ -1,10 +1,29 @@
 {% extends "tookio_erp/templates/tookio_base.html" %}
 
-{% block title %}ERPNext Implementation Partner Kenya | All-in-One Business Software | Tookio{% endblock %}
-{% block meta_description %}Unify your business operations on ERPNext. Complete solutions for Accounting, Multi-Warehouse Stock, Selling, Buying, CRM, HR & Payroll, POS, and Manufacturing in Kenya.{% endblock %}
+{% block title %}ERPNext Implementation Partner Kenya | Tookio Solutions{% endblock %}
+{% block meta_description %}ERPNext implementation partner in Nairobi, Kenya. Accounting, Multi-Warehouse Stock, Selling, Buying, POS, CRM, HR & Manufacturing. Zero per-user fees.{% endblock %}
 
 {% block extra_head %}
   <link rel="preload" as="image" href="/assets/tookio_erp/images/hero/factory-hero.webp" imagesrcset="/assets/tookio_erp/images/hero/factory-hero-640w.webp 640w, /assets/tookio_erp/images/hero/factory-hero.webp 1280w" imagesizes="(max-width: 768px) 100vw, 50vw" fetchpriority="high" type="image/webp">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "ERPNext (Implemented by Tookio Solutions Kenya)",
+    "applicationCategory": "BusinessApplication",
+    "applicationSubCategory": "ERP Software",
+    "operatingSystem": "Web, Cloud, Linux",
+    "url": "https://tookio.co.ke/",
+    "provider": {"@id": "https://tookio.co.ke/#organization"},
+    "offers": {
+      "@type": "AggregateOffer",
+      "priceCurrency": "KES",
+      "lowPrice": "80000",
+      "offerCount": "3",
+      "url": "https://tookio.co.ke/pricing"
+    }
+  }
+  </script>
 {% endblock %}
 
 {% block content %}

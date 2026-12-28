@@ -3,6 +3,19 @@
 {% block title %}Explore Live ERPNext Sandbox | Interactive Demo | Tookio ERP{% endblock %}
 {% block meta_description %}Explore our live interactive ERPNext sandbox environment. Test real manufacturing work orders, multi-warehouse stock, and eTIMS invoicing.{% endblock %}
 
+{% block extra_head %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tookio.co.ke/"},
+    {"@type": "ListItem", "position": 2, "name": "Live Demo", "item": "https://tookio.co.ke/demo"}
+  ]
+}
+</script>
+{% endblock %}
+
 {% block content %}
 <section class="tookio-hero">
   <div class="t-container">
@@ -15,7 +28,7 @@
           <a href="https://demo.tookio.co.ke/login#signup" target="_blank" rel="noopener" class="btn btn-lg btn-primary">Sign Up &amp; Explore Free &rarr;</a>
           <a href="/pricing" class="btn btn-lg btn-outline-white">Explore Pricing Packages</a>
         </div>
-        <p class="cta-microcopy cta-microcopy-light">No credit card or sales call required. Test Inventory, POS, BOMs &amp; KRA eTIMS in 30 seconds.</p>
+        <p class="cta-microcopy cta-microcopy-light">No credit card or sales call required. Test Accounting, Stock Transfers, POS, CRM, HR &amp; Manufacturing in 30 seconds.</p>
       </div>
 
       <!-- Demo Launch Card -->
