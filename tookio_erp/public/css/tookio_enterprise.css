@@ -4,8 +4,6 @@
  * Strict Zero-Horizontal-Overflow, Fully Responsive Large-Format Imagery, Client Logos.
  */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
-
 :root {
   /* SYSPRO Inspired Enterprise Color Palette */
   --t-cobalt: #002eca;
@@ -1511,7 +1509,7 @@ p.lead {
 }
 
 /* ==========================================================================
-   CONVERSION LAYER: Instant Demo, SME Pricing, WhatsApp, CTA microcopy
+   CONVERSION LAYER: Instant Demo, SME Pricing, CTA microcopy
    (Additive. Uses existing design tokens; no changes to enterprise sections.)
    ========================================================================== */
 
@@ -1717,37 +1715,6 @@ p.lead {
   white-space: nowrap;
 }
 
-/* ---------- Floating WhatsApp ---------- */
-.whatsapp-float {
-  position: fixed;
-  right: 1.25rem;
-  bottom: 1.25rem;
-  z-index: 90;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  padding: 0.8rem 1.1rem;
-  background: #25d366;
-  color: #ffffff;
-  border-radius: 999px;
-  font-family: var(--t-font-body);
-  font-size: 0.9rem;
-  font-weight: 600;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
-  text-decoration: none;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.whatsapp-float:hover {
-  color: #ffffff;
-  transform: translateY(-2px);
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
-}
-
-.whatsapp-float svg {
-  flex: 0 0 22px;
-}
-
 @media (max-width: 1024px) {
   .demo-banner-card {
     grid-template-columns: 1fr;
@@ -1785,16 +1752,6 @@ p.lead {
 
   .fasttrack-callout {
     padding: 1.25rem;
-  }
-
-  .whatsapp-float {
-    padding: 0.85rem;
-    right: 1rem;
-    bottom: 1rem;
-  }
-
-  .whatsapp-float-label {
-    display: none;
   }
 }
 
@@ -1984,5 +1941,305 @@ p.lead {
 @media (max-width: 640px) {
   .modules-showcase-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   CORPORATE CONTACT / PROPOSAL FORM & COMPARISON TABLES
+   ========================================================================== */
+.visually-hidden {
+  position: absolute;
+  clip-path: inset(50%);
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  white-space: nowrap;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.9fr;
+  gap: 3rem;
+  align-items: flex-start;
+}
+
+.contact-form-card {
+  background: var(--t-bg-white);
+  border: 1px solid var(--t-border);
+  border-radius: var(--t-radius-lg);
+  padding: 2.25rem;
+  box-shadow: var(--t-shadow-sm);
+}
+
+.contact-card-title {
+  font-size: 1.65rem;
+  margin-bottom: 0.5rem;
+}
+
+.contact-card-subtitle {
+  color: var(--t-text-secondary);
+  font-size: 0.98rem;
+  line-height: 1.55;
+  margin-bottom: 1.75rem;
+}
+
+.tookio-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.form-field label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--t-text-primary);
+}
+
+.req-mark {
+  color: #b91c1c;
+}
+
+.optional-note {
+  font-weight: 400;
+  color: var(--t-text-muted);
+  font-size: 0.85rem;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  font: inherit;
+  font-size: max(1rem, 1em);
+  line-height: 1.45;
+  min-height: 48px;
+  padding: 0.7rem 0.9rem;
+  color: var(--t-text-primary);
+  background: var(--t-bg-white);
+  border: 1px solid #9ca3af;
+  border-radius: var(--t-radius-sm);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  width: 100%;
+}
+
+.form-field textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.form-field input:focus-visible,
+.form-field select:focus-visible,
+.form-field textarea:focus-visible {
+  outline: 2px solid var(--t-cobalt);
+  outline-offset: 1px;
+  border-color: var(--t-cobalt);
+}
+
+.form-field input:user-invalid,
+.form-field select:user-invalid,
+.form-field textarea:user-invalid,
+.form-field input[aria-invalid="true"],
+.form-field select[aria-invalid="true"],
+.form-field textarea[aria-invalid="true"] {
+  border-color: #b91c1c;
+  box-shadow: 0 0 0 2px rgba(185, 28, 28, 0.12);
+}
+
+.field-error {
+  font-size: 0.82rem;
+  color: #b91c1c;
+  min-height: 1em;
+}
+
+.field-error:empty {
+  display: none;
+}
+
+.form-fieldset {
+  border: 1px solid var(--t-border);
+  border-radius: var(--t-radius-sm);
+  padding: 1rem 1.15rem;
+}
+
+.form-fieldset legend {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--t-text-primary);
+  padding: 0 0.4rem;
+}
+
+.checkbox-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem 1rem;
+  margin-top: 0.35rem;
+}
+
+.checkbox-item {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.92rem;
+  color: var(--t-text-secondary);
+  cursor: pointer;
+  min-height: 36px;
+}
+
+.checkbox-item input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--t-cobalt);
+  cursor: pointer;
+}
+
+.form-status {
+  padding: 0.95rem 1.1rem;
+  border-radius: var(--t-radius-sm);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  border: 1px solid transparent;
+}
+
+.form-status.is-success {
+  background: #ecfdf5;
+  color: #065f46;
+  border-color: #6ee7b7;
+}
+
+.form-status.is-error {
+  background: #fef2f2;
+  color: #991b1b;
+  border-color: #fca5a5;
+}
+
+.form-submit-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  align-items: flex-start;
+}
+
+.form-privacy-note {
+  font-size: 0.82rem;
+  color: var(--t-text-muted);
+}
+
+.contact-channels-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-bottom: 1.75rem;
+}
+
+.contact-channel-item {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.contact-side-box {
+  background: var(--t-bg-canvas);
+  border: 1px solid var(--t-border);
+  border-radius: var(--t-radius-md);
+  padding: 1.35rem 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.contact-side-box h3 {
+  font-size: 1.05rem;
+  margin-bottom: 0.45rem;
+}
+
+.contact-side-box p {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--t-text-secondary);
+  margin-bottom: 0.9rem;
+}
+
+.contact-calendar-card {
+  margin-top: 3rem;
+  background: var(--t-bg-white);
+  border: 1px solid var(--t-border);
+  border-radius: var(--t-radius-lg);
+  box-shadow: var(--t-shadow-sm);
+  padding: 2rem;
+  overflow: hidden;
+}
+
+.comparison-table-wrap {
+  overflow-x: auto;
+  background: var(--t-bg-white);
+  border: 1px solid var(--t-border);
+  border-radius: var(--t-radius-lg);
+  box-shadow: var(--t-shadow-sm);
+}
+
+.comparison-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.95rem;
+}
+
+.comparison-table thead tr {
+  background: var(--t-bg-subtle);
+  border-bottom: 2px solid var(--t-border);
+}
+
+.comparison-table th,
+.comparison-table td {
+  padding: 1.1rem 1.25rem;
+  border-bottom: 1px solid var(--t-border-subtle);
+  vertical-align: top;
+  line-height: 1.5;
+}
+
+.comparison-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.comparison-highlight {
+  color: #047857;
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+
+  .contact-form-card {
+    padding: 1.5rem;
+  }
+
+  .contact-calendar-card {
+    padding: 1.25rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .form-row-2,
+  .checkbox-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-submit-row .btn {
+    width: 100%;
   }
 }

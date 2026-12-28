@@ -1,0 +1,166 @@
+{% extends "tookio_erp/templates/tookio_base.html" %}
+
+{% block title %}ERPNext vs Odoo in Kenya | Open-Source ERP Cost Comparison | Tookio{% endblock %}
+{% block meta_description %}Honest ERPNext vs Odoo comparison for Kenyan businesses. Compare per-user Enterprise fees, built-in accounting &amp; manufacturing modules, and 3-year TCO.{% endblock %}
+
+{% block extra_head %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tookio.co.ke/"},
+        {"@type": "ListItem", "position": 2, "name": "ERPNext", "item": "https://tookio.co.ke/erpnext"},
+        {"@type": "ListItem", "position": 3, "name": "ERPNext vs Odoo Kenya", "item": "https://tookio.co.ke/erpnext-vs-odoo-kenya"}
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the main licensing difference between ERPNext and Odoo in Kenya?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ERPNext is 100% open-source with all core modules—including Accounting, Inventory, Buying, Selling, Manufacturing, HR, Payroll, POS, CRM, and Projects—available at zero per-user license cost. Odoo offers a limited Community edition, while full Accounting, Payroll, Studio, and advanced Manufacturing features require paid per-user Enterprise subscriptions."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which ERP has lower total cost of ownership for a 20-user Kenyan company?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For a 20-user business, ERPNext typically delivers a significantly lower 3-year total cost of ownership because there are no recurring USD per-user license renewals that increase every time you hire new staff or open a new branch."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is ERPNext strong enough for manufacturing and multi-warehouse distribution?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. ERPNext includes multi-level BOMs, capacity planning, Work Orders, Job Cards, workstation costing, scrap/regrind tracking, Quality Inspections, batch/serial traceability, and Landed Cost Vouchers out of the box without paid add-ons."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<section class="tookio-page-header">
+  <div class="t-container">
+    <div style="font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--t-cobalt); margin-bottom: 0.75rem;">Buyer&rsquo;s Comparison Guide &bull; Kenya</div>
+    <h1>ERPNext vs Odoo in Kenya</h1>
+    <p class="lead">Both are respected open-source ERP platforms&mdash;but their licensing models, hidden module fees, and long-term customization costs differ sharply. Here is an honest breakdown for Kenyan business leaders.</p>
+    <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 1.75rem;">
+      <a href="/contact?package=growth" class="btn btn-lg btn-primary" data-track-package="Growth">Request ERPNext Proposal &rarr;</a>
+      <a href="/pricing" class="btn btn-lg btn-outline">View Pricing Packages</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="t-container">
+    <div class="section-header">
+      <h2>Side-by-Side Comparison: ERPNext vs Odoo</h2>
+      <p class="lead">Avoid license shock as your headcount grows. Compare what is truly free and included out of the box versus locked behind recurring per-user plans.</p>
+    </div>
+
+    <div class="comparison-table-wrap">
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th>Evaluation Criteria</th>
+            <th style="color: var(--t-cobalt);">ERPNext (Tookio)</th>
+            <th>Odoo Community</th>
+            <th>Odoo Enterprise</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>License Cost per User</strong></td>
+            <td class="comparison-highlight">$0 forever (100% open-source GPLv3)</td>
+            <td>$0 (restricted feature set)</td>
+            <td>Paid USD/user/month recurring (rises every renewal &amp; hire)</td>
+          </tr>
+          <tr>
+            <td><strong>Full Double-Entry Accounting</strong></td>
+            <td class="comparison-highlight">Included out of the box (P&amp;L, BS, AR/AP, Bank Rec, Cost Centers)</td>
+            <td>Basic invoicing only; core reporting requires third-party OCA modules</td>
+            <td>Included only with paid Enterprise subscription</td>
+          </tr>
+          <tr>
+            <td><strong>Manufacturing &amp; Shop Floor</strong></td>
+            <td class="comparison-highlight">Multi-level BOMs, MRP, Work Orders, Job Cards &amp; Quality built in</td>
+            <td>Basic manufacturing; lacks advanced shop-floor &amp; quality UI</td>
+            <td>Advanced MRP &amp; Quality locked to Enterprise</td>
+          </tr>
+          <tr>
+            <td><strong>HRMS &amp; Payroll</strong></td>
+            <td class="comparison-highlight">Full open-source Frappe HRMS, attendance, leave &amp; payroll</td>
+            <td>Limited HR apps; payroll removed from core Community</td>
+            <td>Enterprise required for full payroll &amp; appraisals</td>
+          </tr>
+          <tr>
+            <td><strong>No-Code Customization</strong></td>
+            <td class="comparison-highlight">Built-in Customize Form, Custom DocTypes, Workflows &amp; Print Builder</td>
+            <td>Manual Python/XML module coding</td>
+            <td>Odoo Studio (requires Custom higher-tier pricing)</td>
+          </tr>
+          <tr>
+            <td><strong>Self-Hosting &amp; Code Sovereignty</strong></td>
+            <td class="comparison-highlight">Full freedom on cloud, local Kenyan DC, or on-premise</td>
+            <td>Self-hostable, but harder to maintain OCA forks</td>
+            <td>Self-host only on higher Custom Enterprise plan</td>
+          </tr>
+          <tr>
+            <td><strong>Upgrade Predictability</strong></td>
+            <td class="comparison-highlight">Single unified open-source codebase &amp; Frappe framework</td>
+            <td>Dependent on third-party OCA module maintainers</td>
+            <td>Paid upgrade fees &amp; mandatory custom code migration fees</td>
+          </tr>
+          <tr>
+            <td><strong>3-Year Software License Cost (20 Users)</strong></td>
+            <td class="comparison-highlight">KSh 0 in license fees (pay once for implementation + hosting)</td>
+            <td>KSh 0 licenses, but higher dev cost to patch missing features</td>
+            <td>Roughly USD $10,000&ndash;$22,000+ in licenses alone over 3 years</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="t-container">
+    <div class="cards-grid-2" style="gap: 2rem;">
+      <div class="feature-card">
+        <h3>When ERPNext Is the Better Choice</h3>
+        <ul class="card-checklist" style="margin-top: 0.75rem;">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> You want predictable costs as you add 10, 50, or 200+ employees without per-user license shock.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> You need full Accounting, Multi-Warehouse Stock, Procurement, Manufacturing, and HR in one cohesive system.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> You value 100% database and source-code ownership with zero vendor lock-in.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> You want fast custom workflows, branded Kenyan documents, and M-Pesa/API integrations built directly on Python.</li>
+        </ul>
+      </div>
+
+      <div class="feature-card">
+        <h3>When Odoo Might Fit</h3>
+        <ul class="card-checklist" style="margin-top: 0.75rem;">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Your team is very small (1&ndash;3 users) and only wants a single off-the-shelf Odoo app on Odoo Cloud.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> You already have a global headquarters standardizing strictly on Odoo Enterprise across all subsidiaries.</li>
+        </ul>
+        <p style="margin-top: 1.25rem; color: var(--t-text-secondary); font-size: 0.95rem;">Still deciding? Test drive ERPNext yourself in our free live sandbox or request a tailored architecture review from our Nairobi engineering team.</p>
+        <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1rem;">
+          <a href="https://demo.tookio.co.ke/login#signup" target="_blank" rel="noopener" class="btn btn-sm btn-outline">Try Free Demo &rarr;</a>
+          <a href="/contact?package=growth" class="btn btn-sm btn-primary" data-track-package="Growth">Request Proposal &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

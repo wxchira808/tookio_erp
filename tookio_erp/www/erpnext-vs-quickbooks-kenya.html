@@ -1,0 +1,204 @@
+{% extends "tookio_erp/templates/tookio_base.html" %}
+
+{% block title %}ERPNext vs QuickBooks &amp; Tally in Kenya | Cost &amp; Feature Comparison | Tookio{% endblock %}
+{% block meta_description %}Compare ERPNext vs QuickBooks and Tally for Kenyan SMEs. Zero per-user fees, multi-warehouse stock, manufacturing BOMs, and smooth data migration.{% endblock %}
+
+{% block extra_head %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tookio.co.ke/"},
+        {"@type": "ListItem", "position": 2, "name": "ERPNext", "item": "https://tookio.co.ke/erpnext"},
+        {"@type": "ListItem", "position": 3, "name": "ERPNext vs QuickBooks & Tally Kenya", "item": "https://tookio.co.ke/erpnext-vs-quickbooks-kenya"}
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "When should a Kenyan SME move from QuickBooks or Tally to ERPNext?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Businesses typically outgrow QuickBooks or Tally once they manage multiple warehouses, struggle with stock discrepancies between Excel and accounting, need manufacturing BOMs and job costing, or want sales, procurement, HR, and payroll inside one unified system without paying escalating per-user subscriptions."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is ERPNext cheaper than QuickBooks Online over 3 years for a 15-person team?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. QuickBooks Online charges monthly per-company or tiered subscription fees that climb as you add advanced inventory or users, whereas ERPNext has zero per-user license fees. With Tookio's Starter implementation (KSh 80,000–200,000) plus modest cloud hosting, total 3-year cost is typically much lower while delivering full ERP capabilities."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can we migrate our existing chart of accounts, customers, suppliers, and stock balances?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Tookio migrates your chart of accounts, customers, suppliers, item master, opening stock balances, and open receivables/payables from QuickBooks, Tally, or Excel exports into ERPNext with full reconciliation checks before cutover."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<section class="tookio-page-header">
+  <div class="t-container">
+    <div style="font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--t-cobalt); margin-bottom: 0.75rem;">Buyer&rsquo;s Comparison Guide &bull; Kenya</div>
+    <h1>ERPNext vs QuickBooks &amp; Tally in Kenya</h1>
+    <p class="lead">Outgrowing spreadsheets and accounting-only tools? Compare features, operational control, and realistic 3-year total cost for Kenyan distributors, retailers, and manufacturers.</p>
+    <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 1.75rem;">
+      <a href="/contact?package=starter" class="btn btn-lg btn-primary" data-track-package="Starter">Request Migration Proposal &rarr;</a>
+      <a href="/pricing" class="btn btn-lg btn-outline">View Pricing Packages</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="t-container">
+    <div class="section-header">
+      <h2>Side-by-Side Feature &amp; Licensing Comparison</h2>
+      <p class="lead">QuickBooks and Tally are solid entry-level accounting tools. ERPNext goes further by unifying accounting with inventory, procurement, manufacturing, CRM, POS, and payroll in one database.</p>
+    </div>
+
+    <div class="comparison-table-wrap">
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th>Evaluation Criteria</th>
+            <th style="color: var(--t-cobalt);">ERPNext (Tookio)</th>
+            <th>QuickBooks Online</th>
+            <th>TallyPrime</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Per-User Licensing</strong></td>
+            <td class="comparison-highlight">KSh 0 / Zero per-user fees (unlimited users)</td>
+            <td>Tiered recurring USD subscription; rises with features/users</td>
+            <td>Paid license per installation / multi-user pack + renewal</td>
+          </tr>
+          <tr>
+            <td><strong>Multi-Warehouse Stock &amp; Transfers</strong></td>
+            <td class="comparison-highlight">Unlimited warehouses, inter-warehouse transfers, batch/serial &amp; FIFO</td>
+            <td>Basic inventory on higher tiers; limited warehouse workflows</td>
+            <td>Good godown tracking; limited modern web workflows</td>
+          </tr>
+          <tr>
+            <td><strong>Manufacturing &amp; BOM Costing</strong></td>
+            <td class="comparison-highlight">Multi-level BOMs, Work Orders, Job Cards, scrap &amp; workstation costing</td>
+            <td>Light assembly only; not designed for shop-floor production</td>
+            <td>Basic BOM vouchers; lacks capacity planning &amp; job cards</td>
+          </tr>
+          <tr>
+            <td><strong>Procurement &amp; Landed Cost</strong></td>
+            <td class="comparison-highlight">Material Requests, RFQs, 3-way matching &amp; Landed Cost Vouchers</td>
+            <td>Basic bills and POs; manual import duty/freight allocation</td>
+            <td>Manual vouchers; limited supplier RFQ comparison</td>
+          </tr>
+          <tr>
+            <td><strong>HRMS, Attendance &amp; Payroll</strong></td>
+            <td class="comparison-highlight">Full built-in Frappe HRMS, biometric sync &amp; employee portal</td>
+            <td>Requires separate third-party payroll software</td>
+            <td>Basic payroll add-on; no modern self-service portal</td>
+          </tr>
+          <tr>
+            <td><strong>Audit Trails &amp; Approval Workflows</strong></td>
+            <td class="comparison-highlight">Role-based multi-level approvals &amp; immutable version logs</td>
+            <td>Basic activity log; rigid approval permissions</td>
+            <td>Limited web-based remote approval flows</td>
+          </tr>
+          <tr>
+            <td><strong>Kenya Readiness (M-Pesa &amp; eTIMS)</strong></td>
+            <td class="comparison-highlight">Direct API integrations, M-Pesa reconciliation &amp; custom reports</td>
+            <td>Mostly manual CSV imports or paid third-party bridges</td>
+            <td>Desktop-centric; third-party plugins required</td>
+          </tr>
+          <tr>
+            <td><strong>Data Ownership &amp; Hosting</strong></td>
+            <td class="comparison-highlight">100% owned database (cloud or on-premise)</td>
+            <td>Vendor-locked cloud platform</td>
+            <td>Local Windows server / desktop dependent</td>
+          </tr>
+          <tr>
+            <td><strong>Estimated 3-Year Software Cost (15 Users)</strong></td>
+            <td class="comparison-highlight">Starter impl. KSh 80k&ndash;200k + modest cloud hosting (no license fees)</td>
+            <td>Approx. USD $1,800&ndash;$4,500+ in recurring subscriptions alone</td>
+            <td>Multi-user license + TSS renewals + add-ons for remote access</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="t-container">
+    <div class="section-header">
+      <h2>5 Clear Signs Your Business Has Outgrown QuickBooks or Tally</h2>
+    </div>
+    <div class="cards-grid-3">
+      <div class="feature-card">
+        <h3>1. Stock Counts Never Match Accounting</h3>
+        <p>Your storekeeper tracks goods in Excel or WhatsApp while finance posts monthly journals separately&mdash;causing stockouts, pilferage, and delayed audits.</p>
+      </div>
+      <div class="feature-card">
+        <h3>2. You Run Imports or Multi-Site Depots</h3>
+        <p>Calculating true landed unit cost across freight, clearing, insurance, and duties takes hours on spreadsheets every time a container lands.</p>
+      </div>
+      <div class="feature-card">
+        <h3>3. You Have Production or Assembly Lines</h3>
+        <p>You need accurate raw material consumption, scrap variance, multi-level BOMs, and actual cost per finished batch rather than rough guesses.</p>
+      </div>
+      <div class="feature-card">
+        <h3>4. Approvals Happen Over Verbal Messages</h3>
+        <p>Purchase orders, credit overrides, and supplier payments need proper digital sign-off trails before money or stock leaves the business.</p>
+      </div>
+      <div class="feature-card">
+        <h3>5. Disconnected Sales, HR &amp; Reporting</h3>
+        <p>Management waits days after month-end for profitability by branch, salesperson, or product line instead of viewing real-time dashboards.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Ready to Upgrade Smoothly?</h3>
+        <p>Start with core <strong>Accounting, Buying, Selling, and Stock</strong> (Starter: KSh 80,000&ndash;200,000) and expand into Manufacturing and HR when ready.</p>
+        <a href="/contact?package=starter" class="btn btn-sm btn-primary" style="margin-top: auto;" data-track-package="Starter">Request Migration Plan &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="t-container" style="max-width: 900px;">
+    <div class="section-header">
+      <h2>How We Migrate You Without Disrupting Operations</h2>
+    </div>
+    <div class="cards-grid-2">
+      <div class="feature-card">
+        <h3>Step 1: Clean Master Data Export</h3>
+        <p>We extract your chart of accounts, items, customers, suppliers, and price lists from QuickBooks, Tally, or Excel and clean duplicates before import.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Step 2: Opening Balance Verification</h3>
+        <p>Opening stock quantities, valuation rates, and open AR/AP invoices are imported and reconciled side-by-side against your existing trial balance.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Step 3: Role-Based Team Training</h3>
+        <p>Finance, procurement, stores, and sales staff practice real daily transactions inside a staging environment before going live.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Step 4: Cutover &amp; Stabilization</h3>
+        <p>We switch live invoicing and stock entries smoothly on your chosen cutoff date and remain on hand to stabilize workflows and reports.</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

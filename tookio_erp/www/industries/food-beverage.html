@@ -3,6 +3,35 @@
 {% block title %}Food & Beverage ERP Solutions Kenya | Recipe & Batch Control | Tookio{% endblock %}
 {% block meta_description %}ERPNext implementation for food, beverage, and FMCG manufacturers in Kenya. Recipe management, FEFO inventory, cold-chain logistics, and batch recall.{% endblock %}
 
+{% block extra_head %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://tookio.co.ke/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Industries",
+      "item": "https://tookio.co.ke/industries"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Food & Beverage (FMCG)",
+      "item": "https://tookio.co.ke/industries/food-beverage"
+    }
+  ]
+}
+</script>
+{% endblock %}
+
 {% block content %}
 <section class="tookio-page-header">
   <div class="t-container">

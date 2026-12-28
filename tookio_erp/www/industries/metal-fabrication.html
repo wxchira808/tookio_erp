@@ -3,6 +3,35 @@
 {% block title %}Metal Fabrication & Engineering ERP Kenya | Tookio Solutions{% endblock %}
 {% block meta_description %}ERPNext implementation for metal fabrication, structural steel, and machining engineering plants in Kenya. Custom job costing, machine hours, and CAD BOMs.{% endblock %}
 
+{% block extra_head %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://tookio.co.ke/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Industries",
+      "item": "https://tookio.co.ke/industries"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Metal Fabrication",
+      "item": "https://tookio.co.ke/industries/metal-fabrication"
+    }
+  ]
+}
+</script>
+{% endblock %}
+
 {% block content %}
 <section class="tookio-page-header">
   <div class="t-container">

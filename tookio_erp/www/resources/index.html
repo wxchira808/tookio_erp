@@ -3,6 +3,52 @@
 {% block title %}ERP Resources, Guides & Compliance Knowledge Kenya | Tookio ERP{% endblock %}
 {% block meta_description %}Explore expert guides on manufacturing ERP, multi-level BOM costing, KRA eTIMS V2 compliance, and ERPNext implementation best practices.{% endblock %}
 
+{% block extra_head %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tookio.co.ke/"},
+        {"@type": "ListItem", "position": 2, "name": "Resources", "item": "https://tookio.co.ke/resources"}
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the difference between open-source ERPNext and proprietary ERPs?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ERPNext gives your business complete code and database ownership. There are no expensive recurring per-user license fees. You get full manufacturing, inventory, accounting, and HR capabilities out of the box, while Tookio handles configuration, custom app development, and local SLA support."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where is our company data hosted?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We provide full hosting flexibility: you can host your instance in dedicated Kenyan data centers, on high-performance cloud providers (AWS, DigitalOcean, Hetzner), or entirely on-premise inside your own factory server room with automated encrypted off-site backups."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does Tookio support our team after go-live?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We provide structured Service Level Agreements (SLAs) with direct access to our Nairobi-based engineering team. Our support contracts include priority incident resolution, daily automated health checks, security patches, and quarterly operational tuning."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+{% endblock %}
+
 {% block content %}
 <section class="tookio-page-header">
   <div class="t-container">
@@ -36,6 +82,22 @@
         <h3>4-Week ERP Implementation Roadmap</h3>
         <p>A step-by-step checklist covering process blueprinting, opening balance migration, user acceptance testing, and production cutover hypercare.</p>
         <a href="/services" class="btn btn-sm btn-outline" style="margin-top: auto;">View Implementation Framework &rarr;</a>
+      </div>
+
+      <!-- Resource 4 -->
+      <div class="feature-card">
+        <div style="font-size: 0.8125rem; color: var(--t-navy-primary); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.75rem;">Buyer Comparison</div>
+        <h3>ERPNext vs QuickBooks &amp; Tally in Kenya</h3>
+        <p>Compare multi-warehouse inventory, manufacturing BOMs, audit controls, and 3-year total cost for growing Kenyan SMEs outgrowing accounting-only tools.</p>
+        <a href="/erpnext-vs-quickbooks-kenya" class="btn btn-sm btn-outline" style="margin-top: auto;">Read Comparison &rarr;</a>
+      </div>
+
+      <!-- Resource 5 -->
+      <div class="feature-card">
+        <div style="font-size: 0.8125rem; color: var(--t-navy-primary); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.75rem;">Buyer Comparison</div>
+        <h3>ERPNext vs Odoo in Kenya</h3>
+        <p>An honest breakdown of per-user Enterprise fees, built-in accounting and manufacturing modules, customization speed, and self-hosting sovereignty.</p>
+        <a href="/erpnext-vs-odoo-kenya" class="btn btn-sm btn-outline" style="margin-top: auto;">Read Comparison &rarr;</a>
       </div>
     </div>
   </div>

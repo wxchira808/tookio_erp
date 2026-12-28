@@ -3,6 +3,35 @@
 {% block title %}ERPNext Selling & Sales Order Management Module | Tookio ERP{% endblock %}
 {% block meta_description %}Manage the complete sales cycle on ERPNext. Quotations, sales orders, price lists, customer credit limits, product bundles, delivery notes, and sales analytics.{% endblock %}
 
+{% block extra_head %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://tookio.co.ke/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Solutions",
+      "item": "https://tookio.co.ke/solutions"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Selling & Quotations",
+      "item": "https://tookio.co.ke/solutions/selling-sales"
+    }
+  ]
+}
+</script>
+{% endblock %}
+
 {% block content %}
 <section class="tookio-page-header">
   <div class="t-container">
@@ -42,7 +71,7 @@
       </div>
 
       <div class="screenshot-frame">
-        <img src="/assets/tookio_erp/images/features/command-center.jpg" alt="Sales Order Management and Revenue Analytics" class="screenshot-frame-img">
+        <img src="/assets/tookio_erp/images/features/command-center.webp" alt="Sales Order Management and Revenue Analytics" width="1100" height="738" loading="lazy" decoding="async" class="screenshot-frame-img">
       </div>
     </div>
   </div>

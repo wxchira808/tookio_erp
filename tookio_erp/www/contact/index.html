@@ -1,48 +1,158 @@
 {% extends "tookio_erp/templates/tookio_base.html" %}
 
-{% block title %}Contact Tookio Solutions | ERPNext Implementation Nairobi, Kenya{% endblock %}
-{% block meta_description %}Get in touch with Tookio Solutions in Nairobi, Kenya. Message us on WhatsApp for a quick quote, book a 30-minute call, or speak with an ERPNext implementation engineer.{% endblock %}
+{% block title %}Contact Tookio Solutions | Request an ERPNext Proposal Nairobi{% endblock %}
+{% block meta_description %}Request a tailored ERPNext implementation proposal or schedule a technical consultation with Tookio Solutions in Nairobi, Kenya. Packages start from KSh 80,000.{% endblock %}
+
+{% block extra_head %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tookio.co.ke/"},
+    {"@type": "ListItem", "position": 2, "name": "Contact", "item": "https://tookio.co.ke/contact"}
+  ]
+}
+</script>
+{% endblock %}
 
 {% block content %}
 <section class="tookio-page-header">
   <div class="t-container">
-    <h1>Talk to an ERPNext Engineer</h1>
-    <p class="lead">Prefer a quick chat? Message us on WhatsApp for a same-day quote, or book a call below. Implementation packages start from KSh 80,000.</p>
+    <h1>Request an ERPNext Proposal or Consultation</h1>
+    <p class="lead">Share your operational requirements and an ERPNext engineer will respond within 4 business hours with a clear implementation roadmap and tailored estimate.</p>
   </div>
 </section>
 
 <section class="section">
   <div class="t-container">
-    <div style="display: grid; grid-template-columns: 1fr 1.2fr; gap: 4rem; align-items: flex-start;">
-      <!-- Contact Info -->
-      <div>
-        <h2 style="font-size: 1.75rem; margin-bottom: 1.25rem;">Direct Contact Channels</h2>
-        <p style="margin-bottom: 2rem; font-size: 1.05rem; color: var(--t-text-secondary);">We assist growing distributors, wholesalers, retailers, service providers, and manufacturing enterprises with end-to-end ERPNext implementations, custom Frappe apps, and dedicated SLA support.</p>
+    <div class="contact-grid">
+      <!-- Primary Column: Corporate Proposal Form -->
+      <div class="contact-form-card">
+        <h2 id="lead-form-heading" class="contact-card-title">Request a Tailored Proposal</h2>
+        <p class="contact-card-subtitle">Complete the brief form below to receive a scoped proposal. Implementation packages start from KSh 80,000 with zero per-user license fees.</p>
 
-        <div style="display: flex; flex-direction: column; gap: 1.5rem; margin-bottom: 2.5rem;">
-          <div style="display: flex; gap: 1rem; align-items: flex-start;">
+        <form id="tookioLeadForm" class="tookio-form" method="POST" action="/api/method/tookio_erp.api.lead.submit_inquiry" aria-labelledby="lead-form-heading" novalidate>
+          <input type="hidden" name="csrf_token" id="lead_csrf_token" value="{{ csrf_token }}">
+          <input type="hidden" name="page_source" value="/contact">
+
+          <!-- Honeypot field hidden from real users and assistive tech -->
+          <div class="visually-hidden" aria-hidden="true">
+            <label for="lead_website">Website</label>
+            <input type="text" id="lead_website" name="website_url" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-field">
+              <label for="lead_full_name">Full Name <span class="req-mark" aria-hidden="true">*</span></label>
+              <input type="text" id="lead_full_name" name="full_name" autocomplete="name" maxlength="140" required enterkeyhint="next" aria-describedby="err_full_name">
+              <span class="field-error" id="err_full_name" role="alert"></span>
+            </div>
+
+            <div class="form-field">
+              <label for="lead_company">Company / Organization <span class="req-mark" aria-hidden="true">*</span></label>
+              <input type="text" id="lead_company" name="company_name" autocomplete="organization" maxlength="140" required enterkeyhint="next" aria-describedby="err_company">
+              <span class="field-error" id="err_company" role="alert"></span>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-field">
+              <label for="lead_email">Work Email <span class="req-mark" aria-hidden="true">*</span></label>
+              <input type="email" id="lead_email" name="email" autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" maxlength="140" required enterkeyhint="next" aria-describedby="err_email">
+              <span class="field-error" id="err_email" role="alert"></span>
+            </div>
+
+            <div class="form-field">
+              <label for="lead_phone">Phone Number <span class="req-mark" aria-hidden="true">*</span></label>
+              <input type="tel" id="lead_phone" name="phone" inputmode="tel" autocomplete="tel" maxlength="40" required enterkeyhint="next" placeholder="+254 7XX XXX XXX" aria-describedby="err_phone">
+              <span class="field-error" id="err_phone" role="alert"></span>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="lead_package">Package of Interest</label>
+            <select id="lead_package" name="package_interest">
+              <option value="General ERPNext Consultation">General ERPNext Consultation</option>
+              <option value="Starter Package (KSh 80,000 – 200,000)">Starter Package (KSh 80,000 &ndash; 200,000)</option>
+              <option value="Growth Package (Starts from KSh 210,000)">Growth Package (Starts from KSh 210,000)</option>
+              <option value="Enterprise / Multi-Plant (Custom Quote)">Enterprise / Multi-Plant (Custom Quote)</option>
+            </select>
+          </div>
+
+          <fieldset class="form-fieldset">
+            <legend>Modules of Interest <span class="optional-note">(optional)</span></legend>
+            <div class="checkbox-grid">
+              <label class="checkbox-item" for="mod_accounting">
+                <input type="checkbox" id="mod_accounting" name="modules" value="Accounting & Finance">
+                <span>Accounting &amp; Finance</span>
+              </label>
+              <label class="checkbox-item" for="mod_stock">
+                <input type="checkbox" id="mod_stock" name="modules" value="Stock & Inventory">
+                <span>Stock &amp; Inventory</span>
+              </label>
+              <label class="checkbox-item" for="mod_selling_buying">
+                <input type="checkbox" id="mod_selling_buying" name="modules" value="Selling & Buying">
+                <span>Selling &amp; Buying</span>
+              </label>
+              <label class="checkbox-item" for="mod_manufacturing">
+                <input type="checkbox" id="mod_manufacturing" name="modules" value="Manufacturing & MRP">
+                <span>Manufacturing &amp; MRP</span>
+              </label>
+              <label class="checkbox-item" for="mod_hr">
+                <input type="checkbox" id="mod_hr" name="modules" value="HR & Payroll">
+                <span>HR &amp; Payroll</span>
+              </label>
+              <label class="checkbox-item" for="mod_pos_crm">
+                <input type="checkbox" id="mod_pos_crm" name="modules" value="POS / CRM">
+                <span>POS &amp; CRM</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="form-field">
+            <label for="lead_message">Project Scope / Current Challenges <span class="optional-note">(optional)</span></label>
+            <textarea id="lead_message" name="message" rows="4" maxlength="3000" placeholder="Tell us about your team size, current software (e.g., QuickBooks, Tally, Excel), and key goals..."></textarea>
+          </div>
+
+          <div id="leadFormStatus" class="form-status" role="status" aria-live="polite" hidden></div>
+
+          <div class="form-submit-row">
+            <button type="submit" class="btn btn-lg btn-primary" id="leadSubmitBtn">Request Proposal &rarr;</button>
+            <p class="form-privacy-note">Your information is kept confidential and used strictly to prepare your ERPNext proposal.</p>
+          </div>
+        </form>
+      </div>
+
+      <!-- Secondary Column: Direct Contact Channels -->
+      <aside class="contact-info-col">
+        <h2 style="font-size: 1.5rem; margin-bottom: 1rem;">Direct Contact Channels</h2>
+        <p style="margin-bottom: 1.75rem; font-size: 0.98rem; color: var(--t-text-secondary); line-height: 1.6;">We partner with distributors, wholesalers, retailers, service firms, and manufacturers across Kenya and East Africa for end-to-end ERPNext implementation, custom Frappe engineering, and ongoing support.</p>
+
+        <div class="contact-channels-list">
+          <div class="contact-channel-item">
             <div class="card-icon" style="margin-bottom: 0;">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
             </div>
             <div>
-              <strong style="color: var(--t-text-primary); display: block;">Location:</strong>
+              <strong style="color: var(--t-text-primary); display: block;">Headquarters:</strong>
               <span style="color: var(--t-text-secondary);">Ngong Road, Nairobi, Kenya</span>
             </div>
           </div>
 
-          <div style="display: flex; gap: 1rem; align-items: flex-start;">
+          <div class="contact-channel-item">
             <div class="card-icon" style="margin-bottom: 0;">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
             </div>
             <div>
               <strong style="color: var(--t-text-primary); display: block;">Email:</strong>
-              <a href="mailto:info@tookio.co.ke" style="color: var(--t-cobalt); font-weight: 600; display: block;">info@tookio.co.ke</a>
+              <a href="mailto:info@tookio.co.ke" style="color: var(--t-cobalt); font-weight: 600;">info@tookio.co.ke</a>
             </div>
           </div>
 
-          <div style="display: flex; gap: 1rem; align-items: flex-start;">
+          <div class="contact-channel-item">
             <div class="card-icon" style="margin-bottom: 0;">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
             </div>
             <div>
               <strong style="color: var(--t-text-primary); display: block;">Direct Line:</strong>
@@ -50,9 +160,9 @@
             </div>
           </div>
 
-          <div style="display: flex; gap: 1rem; align-items: flex-start;">
+          <div class="contact-channel-item">
             <div class="card-icon" style="margin-bottom: 0;">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
             </div>
             <div>
               <strong style="color: var(--t-text-primary); display: block;">Live Sandbox:</strong>
@@ -61,24 +171,27 @@
           </div>
         </div>
 
-        <div style="background-color: var(--t-bg-canvas); border: 1px solid var(--t-border); border-radius: var(--t-radius-md); padding: 1.5rem;">
-          <h4 style="margin-bottom: 0.5rem;">Want to try it first?</h4>
-          <p style="font-size: 0.9rem; margin-bottom: 1rem; color: var(--t-text-secondary);">Create a free sandbox workspace and explore ERPNext yourself. No sales call required.</p>
+        <div class="contact-side-box">
+          <h3>Explore ERPNext Before We Talk</h3>
+          <p>Create a free self-serve sandbox workspace pre-loaded with sample business data. Test Accounting, Stock Transfers, POS, CRM, HR, and Manufacturing at your own pace.</p>
           <a href="https://demo.tookio.co.ke/login#signup" target="_blank" rel="noopener" class="btn btn-sm btn-outline">Sign Up &amp; Explore Free &rarr;</a>
         </div>
 
-        <div style="background-color: var(--t-bg-canvas); border: 1px solid var(--t-border); border-radius: var(--t-radius-md); padding: 1.5rem; margin-top: 1rem;">
-          <h4 style="margin-bottom: 0.5rem;">Need a quick quote?</h4>
-          <p style="font-size: 0.9rem; margin-bottom: 1rem; color: var(--t-text-secondary);">Most SME owners prefer WhatsApp. Tell us your business and we will reply the same day with a fixed price.</p>
-          <a href="https://wa.me/254732662420?text=Hi%20Tookio%2C%20I%20saw%20your%20website%20and%20I%27m%20interested%20in%20the%20ERPNext%20implementation." target="_blank" rel="noopener" class="btn btn-sm btn-primary">Chat on WhatsApp &rarr;</a>
+        <div class="contact-side-box">
+          <h3>Response Commitment</h3>
+          <p>Every proposal request is reviewed directly by a senior ERPNext engineer. Expect a clear response within 4 business hours (Mon&ndash;Fri, 8:30 AM &ndash; 5:30 PM EAT).</p>
+          <a href="/pricing" style="color: var(--t-cobalt); font-weight: 600; font-size: 0.92rem;">View Implementation Packages &rarr;</a>
         </div>
-      </div>
+      </aside>
+    </div>
 
-      <!-- Cal.com Booking Embed -->
-      <div style="background: var(--t-bg-white); border: 1px solid var(--t-border); border-radius: var(--t-radius-md); box-shadow: var(--t-shadow-sm); padding: 1.5rem; overflow: hidden;">
-        <h3 style="margin-bottom: 1rem; font-size: 1.25rem;">Or Pick a Time to Talk</h3>
-        <iframe src="https://cal.com/tookio/erpnext-demo?embedded=true" style="width: 100%; height: 680px; border: none; border-radius: var(--t-radius-sm);" loading="lazy">Loading Cal.com Scheduler…</iframe>
+    <!-- Below-the-fold Calendar Booking Embed -->
+    <div class="contact-calendar-card" id="schedule">
+      <div style="margin-bottom: 1.25rem;">
+        <h2 style="font-size: 1.5rem; margin-bottom: 0.4rem;">Or Schedule a 30-Minute Technical Consultation</h2>
+        <p style="color: var(--t-text-secondary); font-size: 0.98rem;">Prefer a live walkthrough? Choose a convenient time slot to discuss your workflows, integrations, and rollout roadmap directly on a video call.</p>
       </div>
+      <iframe src="https://cal.com/tookio/erpnext-demo?embedded=true" title="Schedule a 30-minute ERPNext consultation with Tookio Solutions" style="width: 100%; height: 680px; border: none; border-radius: var(--t-radius-sm);" loading="lazy">Loading consultation scheduler&hellip;</iframe>
     </div>
   </div>
 </section>

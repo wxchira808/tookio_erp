@@ -3,6 +3,35 @@
 {% block title %}Plastics & Packaging ERP Kenya | Extrusion & Molding Control | Tookio{% endblock %}
 {% block meta_description %}Specialized ERPNext configuration for plastics and packaging manufacturers in Kenya. Extrusion, injection molding, resin batching, regrind scrap, and eTIMS invoicing.{% endblock %}
 
+{% block extra_head %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://tookio.co.ke/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Industries",
+      "item": "https://tookio.co.ke/industries"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Plastics & Packaging",
+      "item": "https://tookio.co.ke/industries/plastics-packaging"
+    }
+  ]
+}
+</script>
+{% endblock %}
+
 {% block content %}
 <section class="tookio-page-header">
   <div class="t-container">

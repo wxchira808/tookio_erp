@@ -3,6 +3,35 @@
 {% block title %}ERPNext Point of Sale (POS) & Retail Module | Tookio ERP{% endblock %}
 {% block meta_description %}High-speed retail point of sale on ERPNext. Touch-screen counter billing, barcode scanning, split payments (M-Pesa, card, cash), cashier shift closing, and real-time branch inventory.{% endblock %}
 
+{% block extra_head %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://tookio.co.ke/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Solutions",
+      "item": "https://tookio.co.ke/solutions"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Point of Sale (POS)",
+      "item": "https://tookio.co.ke/solutions/pos-retail"
+    }
+  ]
+}
+</script>
+{% endblock %}
+
 {% block content %}
 <section class="tookio-page-header">
   <div class="t-container">
@@ -42,7 +71,7 @@
       </div>
 
       <div class="screenshot-frame">
-        <img src="/assets/tookio_erp/images/features/warehouse-logistics.jpg" alt="Retail Point of Sale and Store Checkout" class="screenshot-frame-img">
+        <img src="/assets/tookio_erp/images/features/warehouse-logistics.webp" alt="Retail Point of Sale and Store Checkout" width="1100" height="738" loading="lazy" decoding="async" class="screenshot-frame-img">
       </div>
     </div>
   </div>

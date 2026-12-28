@@ -3,6 +3,35 @@
 {% block title %}ERPNext Stock & Inventory Management Module | Tookio ERP{% endblock %}
 {% block meta_description %}Manage multi-warehouse inventory on ERPNext. Inter-warehouse transfers, batch and serial tracking, perpetual FIFO valuation, auto-reorder levels, and landed cost allocation.{% endblock %}
 
+{% block extra_head %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://tookio.co.ke/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Solutions",
+      "item": "https://tookio.co.ke/solutions"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Stock & Inventory",
+      "item": "https://tookio.co.ke/solutions/inventory-management"
+    }
+  ]
+}
+</script>
+{% endblock %}
+
 {% block content %}
 <section class="tookio-page-header">
   <div class="t-container">
@@ -42,7 +71,7 @@
       </div>
 
       <div class="screenshot-frame">
-        <img src="/assets/tookio_erp/images/features/warehouse-logistics.jpg" alt="Enterprise Warehouse Inventory Operations" class="screenshot-frame-img">
+        <img src="/assets/tookio_erp/images/features/warehouse-logistics.webp" alt="Enterprise Warehouse Inventory Operations" width="1100" height="738" loading="lazy" decoding="async" class="screenshot-frame-img">
       </div>
     </div>
   </div>

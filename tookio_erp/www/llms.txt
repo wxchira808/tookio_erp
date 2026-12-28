@@ -34,6 +34,8 @@
 - [Helpdesk & Support](https://tookio.co.ke/solutions/helpdesk-support): SLA ticketing, warranty claim tracking, and knowledge base.
 - [Enterprise Integrations](https://tookio.co.ke/solutions/enterprise-integrations): REST APIs, webhooks, banking rails, and automated M-Pesa.
 - [Pricing](https://tookio.co.ke/pricing): Transparent implementation packages starting at KSh 80,000.
+- [ERPNext vs QuickBooks & Tally Kenya](https://tookio.co.ke/erpnext-vs-quickbooks-kenya): Side-by-side feature and 3-year cost comparison for Kenyan SMEs.
+- [ERPNext vs Odoo Kenya](https://tookio.co.ke/erpnext-vs-odoo-kenya): Open-source licensing, built-in module, and total cost comparison.
 - [Contact & Support](https://tookio.co.ke/contact): Direct contact with senior ERPNext engineers in Nairobi.
 
 ## Contact & Office Information
@@ -43,7 +45,6 @@
 - **Phone**: +254 732 662 420
 - **Website**: https://tookio.co.ke
 - **Self-Serve Live Demo**: https://demo.tookio.co.ke/login#signup
-- **WhatsApp**: https://wa.me/254732662420
 
 ## Pricing (Implementation Packages, Zero Per-User Fees)
 - **Starter Package, KSh 80,000 to 200,000**: general ERPNext core setup including Accounting, Buying, Selling, and Stock, multi-warehouse stock management, data migration from Excel, custom workflow automation, team onboarding sessions, and post-go-live support. Cost varies based on customizations.

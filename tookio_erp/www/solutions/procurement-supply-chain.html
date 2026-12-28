@@ -3,6 +3,35 @@
 {% block title %}ERPNext Buying & Procurement Management Module | Tookio ERP{% endblock %}
 {% block meta_description %}Automate purchasing on ERPNext. Material requests, supplier RFQs, quotation comparison matrices, purchase orders, automated 3-way matching, and vendor scorecards.{% endblock %}
 
+{% block extra_head %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://tookio.co.ke/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Solutions",
+      "item": "https://tookio.co.ke/solutions"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Buying & Procurement",
+      "item": "https://tookio.co.ke/solutions/procurement-supply-chain"
+    }
+  ]
+}
+</script>
+{% endblock %}
+
 {% block content %}
 <section class="tookio-page-header">
   <div class="t-container">
@@ -42,7 +71,7 @@
       </div>
 
       <div class="screenshot-frame">
-        <img src="/assets/tookio_erp/images/industries/distribution.jpg" alt="Procurement and Supply Chain Operations" class="screenshot-frame-img">
+        <img src="/assets/tookio_erp/images/industries/distribution.webp" alt="Procurement and Supply Chain Operations" width="900" height="604" loading="lazy" decoding="async" class="screenshot-frame-img">
       </div>
     </div>
   </div>

@@ -63,5 +63,7 @@ Density/concentration conversions, hazardous material compliance, batch blending
 - **Growth Package (Manufacturing & Operations), starts from KSh 210,000**: multi-module rollout including complete Manufacturing & MRP (multi-level BOMs, work orders, job cards), Procurement & Buying, Stock, Accounting & Finance, HRMS & Payroll, approval automations, executive dashboards, and bank / M-Pesa integrations. Cost varies based on customizations.
 - **Enterprise & Multi-Plant, Custom Quote**: multi-entity, multi-plant, advanced automations, custom Frappe apps, and dedicated SLA engineering.
 - Free self-serve demo: https://demo.tookio.co.ke/login#signup
-- WhatsApp: https://wa.me/254732662420
+- Proposal request: https://tookio.co.ke/contact
 - Pricing page: https://tookio.co.ke/pricing
+- ERPNext vs QuickBooks & Tally: https://tookio.co.ke/erpnext-vs-quickbooks-kenya
+- ERPNext vs Odoo: https://tookio.co.ke/erpnext-vs-odoo-kenya

@@ -39,14 +39,18 @@ web_include_js = "/assets/tookio_erp/js/tookio_enterprise.js"
 home_page = "index"
 
 website_route_rules = [
-	{"from_route": "/contacts", "to_route": "contact"},
-	{"from_route": "/get-started", "to_route": "demo"},
-	{"from_route": "/terms-of-service", "to_route": "terms"},
-	{"from_route": "/home", "to_route": "index"},
-	{"from_route": "/automation-hub", "to_route": "solutions/enterprise-integrations"},
 	{"from_route": "/llms.txt", "to_route": "llms"},
 	{"from_route": "/agents.txt", "to_route": "llms"},
 	{"from_route": "/llms-full.txt", "to_route": "llms_full"}
+]
+
+website_redirects = [
+	{"source": "/contacts", "target": "/contact", "redirect_http_status": 301},
+	{"source": "/get-started", "target": "/demo", "redirect_http_status": 301},
+	{"source": "/terms-of-service", "target": "/terms", "redirect_http_status": 301},
+	{"source": "/home", "target": "/", "redirect_http_status": 301},
+	{"source": "/automation-hub", "target": "/solutions/enterprise-integrations", "redirect_http_status": 301},
+	{"source": "/solutions/automation-hub", "target": "/solutions/enterprise-integrations", "redirect_http_status": 301},
 ]
 
 # website user home page (by Role)
@@ -189,8 +193,11 @@ website_generators = ["Web Page"]
 
 # Request Events
 # ----------------
-# before_request = ["tookio_erp.utils.before_request"]
-after_request = ["tookio_erp.epra_stamper.hooks.add_noindex_header"]
+before_request = ["tookio_erp.seo_hooks.redirect_www_to_apex"]
+after_request = [
+	"tookio_erp.epra_stamper.hooks.add_noindex_header",
+	"tookio_erp.seo_hooks.add_host_seo_headers",
+]
 
 # Job Events
 # ----------
